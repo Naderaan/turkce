@@ -937,7 +937,7 @@ html[dir=rtl] .defn .dtr{text-align:right}
  <section class="grp"><h4>پیشرفت</h4>
   <div class="srow"><span>ذخیرهٔ پیشرفت<small id="sync">پیشرفت شما در همین مرورگر و همین دستگاه ذخیره می‌شود.</small></span><button class="btn2 danger" id="reset">پاک کردن پیشرفت</button></div>
  </section>
- <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 11 · Learned / Repeat · a27f30ea73</p>
+ <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 12 · arrows back · e0c511bc41</p>
 </div></div>
 
 <div class="sheet" id="shFind" hidden role="dialog" aria-modal="true" aria-labelledby="hFind"><div class="sbox"><div class="shead"><h3 id="hFind">جستجو <small>Ara</small></h3><button class="ib" data-close aria-label="بستن">✕</button></div>
@@ -2113,14 +2113,14 @@ function render(){
  const front=S.faFirst?faFace:trFace;
  const back=S.faFirst?`${emo}<div class="enB" style="font-size:20px">${esc(w.en)} ${sayEn}</div>${answerFa}`:`${emo}<div class="tr2" lang="tr" style="margin:0">${esc(w.tr)} ${say.replace('class="say"','class="say sm"')}</div>${pr.replace('class="pr"','class="pr" style="margin:0 0 8px"')}${answerTr}${defB}${note}`;
  st.innerHTML=`<div class="scene pop" style="--tc:${w.c}"><div class="card${flipped?' flip':''}" id="card" tabindex="0" role="button" aria-label="برگرداندن کارت"><div class="face front">${tag}${stat}${front}<span class="hint">برای دیدن معنی بزنید</span></div><div class="face back">${tag}${stat}${back}${S.faFirst?defB+note:''}</div></div></div>
- <div class="marks"><button class="mk no" id="bNo">تکرار شود<small lang="tr">Tekrar</small></button><button class="mk yes" id="bYes">یاد گرفتم<small lang="tr">Öğrendim</small></button></div>`;
+ <div class="marks"><button class="nb cn" id="bPrev" aria-label="کارت قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button><button class="mk no" id="bNo">تکرار شود<small lang="tr">Tekrar</small></button><button class="mk yes" id="bYes">یاد گرفتم<small lang="tr">Öğrendim</small></button><button class="nb cn" id="bNext" aria-label="کارت بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button></div>`;
  const card=$('card');
  card.addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const L=sb.dataset.say;if(L==='def'){speak(DEF[w.id][1],'tr',sb,null);return}speak(L==='en'?w.en:w.tr,L,sb,w);return}flip()});
  card.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();flip()}});
  if(fresh&&S.autoSay!==false&&!S.faFirst&&!$('cardsView').hidden){const b=card.querySelector('[data-say=tr]');setTimeout(()=>{if(lastShown===w&&!flipped)speak(w.tr,'tr',b,w)},200)}
  $('bNo').addEventListener('click',()=>setMark(0));
  $('bYes').addEventListener('click',()=>setMark(1));
- updNav();
+ $('bPrev').addEventListener('click',()=>go(-1));$('bNext').addEventListener('click',()=>go(1)); updNav();
 }
 function flip(){flipped=!flipped;$('card')?.classList.toggle('flip',flipped)}
 function updNav(){const on=!$('cardsView').hidden,has=deck.length&&pos<deck.length;if($('bPrev')){$('bPrev').disabled=!has||pos===0;$('bNext').disabled=!has}const wp=$('wpos');wp.hidden=!(on&&has);if(has)wp.textContent=`${pos+1} / ${deck.length}`}
@@ -2143,7 +2143,7 @@ function go(d){if(!deck.length)return;pos=Math.max(0,Math.min(deck.length,pos+d)
 })();
 function burst(){const b=$('bYes');if(!b)return;const r=b.getBoundingClientRect();['⭐','🎉','✨','💚','🌟','🎊'].forEach((e,i)=>{const s=document.createElement('span');s.className='burst';s.textContent=e;s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top)+'px';const a=-Math.PI*(0.15+0.7*i/5);s.style.setProperty('--x',Math.cos(a)*90+'px');s.style.setProperty('--y',Math.sin(a)*110+'px');s.style.setProperty('--r',(i*40-100)+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),950)})}
 function setMark(v){const w=deck[pos];if(!w)return;if(!studied(w))newToday().n++;logA('card',w,v,Date.now()-shownAt);if(v===1)burst();S.marks[w.id]=[v,Date.now()];saveLocal();queueRemote();
- if(v===0&&!S.browse&&(rq[w.id]||0)<3&&deck.indexOf(w,pos+1)<0){rq[w.id]=(rq[w.id]||0)+1;deck.push(w)}pos++;flipped=false;render()}
+ pos++;flipped=false;render()}
 function syncToggles(){$('tAuto').setAttribute('aria-pressed',S.autoSay!==false);$('tReview').setAttribute('aria-pressed',!!S.browse);$('sNew').value=String(newLimit());$('tDir').setAttribute('aria-pressed',S.faFirst)}
 function topicsChanged(){saveLocal();build(false);if(S.view==='play'){G=null;renderChips();renderBar();renderPlay()}else if(S.view==='stats'){renderChips();renderBar()}else render()}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t,T=selT();if(id==='all')S.topics=[];else S.topics=T.includes(id)?T.filter(x=>x!==id):[...T,id];if(S.topics.length===TOPICS.length)S.topics=[];topicsChanged()});
