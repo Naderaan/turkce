@@ -927,11 +927,12 @@ html[dir=rtl] .defn .dtr{text-align:right}
   <p class="vwarn" id="vwarn" hidden>رایانهٔ شما هنوز صدای ترکی ندارد، برای همین ترکی از یک ضبط با کیفیت پایین‌تر پخش می‌شود. <button id="vopen">چطور اضافه کنم؟</button></p>
   <div class="vrow"><label for="vs_tr">صدای ترکی</label><div class="vline"><select id="vs_tr"></select><button class="btn2" data-test="tr">▶ امتحان</button></div><p class="vn" id="vn_tr"></p></div>
   <details class="vset" id="vset"><summary>افزودن صدای ترکی بهتر (مک)</summary><div class="vhelp"><ol><li>منوی اپل ← <span dir="ltr">System Settings → Accessibility →</span> <b>Read &amp; Speak</b> (در نسخه‌های قدیمی‌تر: Spoken Content).</li><li>کنار <b>System voice</b> گزینهٔ <b>Manage Voices…</b> را بزنید.</li><li>زیر <b>Turkish</b> تیک <b>Yelda (Enhanced)</b> را بزنید و صبر کنید دانلود شود.</li><li>بریو را ببندید (⌘Q)، دوباره باز کنید و صفحه را تازه کنید.</li></ol>هنوز نیست؟ Brave Shields را برای این صفحه خاموش کنید و صفحه را تازه کنید.</div></details>
+  <details class="vset" id="vsetI"><summary>افزودن صدای ترکی بهتر (آیفون)</summary><div class="vhelp"><ol><li>برنامهٔ <b>Settings</b> آیفون را باز کنید ← <span dir="ltr">Accessibility →</span> <b>Spoken Content</b> ← <b>Voices</b>.</li><li><b>Turkish</b> و بعد <b>Yelda</b> را بزنید و <b>Yelda (Enhanced)</b> را دانلود کنید.</li><li>این برنامه را کامل ببندید و دوباره باز کنید.</li><li>در بخش صدای ترکی در بالا، <b>صدای آیفون</b> (یا Yelda) را انتخاب کنید و ▶ امتحان را بزنید.</li></ol>صدا نمی‌آید؟ کلید بی‌صدای کنار آیفون را بررسی کنید. اگر صدای آیفون کار نکند، برنامه صدای ضبط‌شده را پخش می‌کند.</div></details>
  </section>
  <section class="grp"><h4>پیشرفت</h4>
   <div class="srow"><span>ذخیرهٔ پیشرفت<small id="sync">پیشرفت شما در همین مرورگر و همین دستگاه ذخیره می‌شود.</small></span><button class="btn2 danger" id="reset">پاک کردن پیشرفت</button></div>
  </section>
- <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 5 · swipe + iPhone audio · 12c61609b0</p>
+ <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 6 · iPhone voice choice · 2eb345f342</p>
 </div></div>
 
 <div class="sheet" id="shFind" hidden role="dialog" aria-modal="true" aria-labelledby="hFind"><div class="sbox"><div class="shead"><h3 id="hFind">جستجو <small>Ara</small></h3><button class="ib" data-close aria-label="بستن">✕</button></div>
@@ -1661,7 +1662,7 @@ function playAnd(t,L){return new Promise((res,rej)=>{if(!atHas(L))return rej('no
 function tip(){}
 function loadAud(k){const d=window['AUD_'+k];return d?Promise.resolve(d):Promise.reject('none')}
 setTimeout(()=>loadAud('t').then(d=>{AUDD.t=d}).catch(()=>{}),300);
-function chain(L){let p=(S.voice||{})[L]||'auto';if(L==='tr'&&p==='tts')p='auto';if(L==='tr')return (p==='file'||(IOS&&p==='auto'))?['file','sys']:p.startsWith('sys:')?[p,'sys','file']:['sys','file'];if(p==='file')return['file','sys','tts'];if(p==='tts')return['tts','sys','file'];if(p.startsWith('sys:'))return[p,'file','tts'];return['sys','file','tts']}
+function chain(L){let p=(S.voice||{})[L]||'auto';if(L==='tr'&&p==='tts')p='auto';if(L==='tr'&&p==='sysbest')return['sys','file'];if(L==='tr')return (p==='file'||(IOS&&p==='auto'))?['file','sys']:p.startsWith('sys:')?[p,'sys','file']:['sys','file'];if(p==='file')return['file','sys','tts'];if(p==='tts')return['tts','sys','file'];if(p.startsWith('sys:'))return[p,'file','tts'];return['sys','file','tts']}
 function stopAll(){try{curA?.pause()}catch(e){}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}try{tts?.stop?.()}catch(e){}try{AT?.stop()}catch(e){}}
 function playSys(t,L,name,tok){if(AT&&!name)return playAnd(t,L);return new Promise((res,rej)=>{let v=name?VS.find(x=>x.voiceURI===name||x.name===name):bestSys(L);if(!v)return rej('none');
  try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=L==='tr'?.85:.95;let started=false;const to=setTimeout(()=>{if(!started&&!speechSynthesis.speaking){try{speechSynthesis.cancel()}catch(e){}rej('silent')}},2500);
@@ -1675,9 +1676,9 @@ async function speak(text,L,btn,w){if(L==='en')return;w=w||ALL.find(x=>(L==='en'
  for(const m of chain(L)){if(tok!==spTok)return;try{if(m==='file')await playFile(w,L,tok);else if(m==='tts')await playTts(t,L);else await playSys(t,L,m.startsWith('sys:')?m.slice(4):null,tok);break}catch(e){}}
  if(tok===spTok)btn?.classList.remove('on')}
 function fillVoices(){for(const L of ['tr']){const sel=$('vs_'+L);if(!sel)continue;const cur=(S.voice||{})[L]||'auto';const vs=sysFor(L);
- const o=[['auto',L==='tr'?'خودکار (بهترین صدای موجود)':'خودکار (بهترین صدای موجود)'],...vs.map(v=>['sys:'+v.voiceURI,v.name+' ('+v.lang+')']),...(tts&&L==='en'?[['tts','Claude voice']]:[]),['file','صدای ضبط‌شدهٔ داخلی']];
+ const o=[['auto',L==='tr'?'خودکار (بهترین صدای موجود)':'خودکار (بهترین صدای موجود)'],...(IOS&&L==='tr'?[['sysbest','صدای آیفون (بهترین صدای ترکی)']]:[]),...vs.map(v=>['sys:'+v.voiceURI,v.name+' ('+v.lang+')']),...(tts&&L==='en'?[['tts','Claude voice']]:[]),['file','صدای ضبط‌شدهٔ داخلی']];
  sel.innerHTML=o.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=o.some(x=>x[0]===cur)?cur:'auto';
- const n=$('vn_'+L);if(n){const b=bestSys(L),pv=sel.value;let act;if(pv.startsWith('sys:')){const v=VS.find(x=>'sys:'+x.voiceURI===pv);act=v?v.name:null}else if(pv==='file')act=null;else if(pv==='tts')act='Claude voice';else act=b?b.name:(atHas(L)?'صدای اندروید':null);
+ const n=$('vn_'+L);if(n){const b=bestSys(L),pv=sel.value;let act;if(pv.startsWith('sys:')){const v=VS.find(x=>'sys:'+x.voiceURI===pv);act=v?v.name:null}else if(pv==='file')act=null;else if(IOS&&pv==='auto')act=null;else if(pv==='tts')act='Claude voice';else act=b?b.name:(atHas(L)?'صدای اندروید':null);
   n.className='vn'+(L==='tr'&&!act?' warn':'');n.textContent=act?`در حال استفاده: ${act}`:(L==='tr'?`روی رایانهٔ شما صدای ترکی پیدا نشد، برای همین برنامه از صدای ضبط‌شدهٔ داخلی (با کیفیت پایین‌تر) استفاده می‌کند. با مراحل زیر صدای Yelda را نصب کنید.`:'در حال استفاده از صدای ضبط‌شدهٔ داخلی.')}}
  const hasTr=!!sysFor('tr').length||atHas('tr');const tw=$('vwarn');if(tw)tw.hidden=hasTr;const sd=$('setDot');if(sd)sd.hidden=hasTr}
 
@@ -1864,8 +1865,8 @@ async function askClaude(sm,A){const out=$('aiOut'),btn=$('aiBtn');btn.disabled=
 for(const L of ['tr']){$('vs_'+L).addEventListener('change',e=>{S.voice=Object.assign({},S.voice,{[L]:e.target.value});saveLocal();fillVoices()})}
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const L=b.dataset.test;speak(L==='tr'?'Merhaba':'hello',L,b,ALL[0])}));
 fillVoices();
-$('vopen').addEventListener('click',()=>{$('vset').open=true});
-function openSheet(id){closeSheets();const s=$(id);s.hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>s.classList.add('on'));s.querySelector('[data-close]')?.focus()}
+$('vopen').addEventListener('click',()=>{$(IOS?'vsetI':'vset').open=true});if(IOS)$('vset').hidden=true;else $('vsetI').hidden=true;
+function openSheet(id){if(id==='shSet')listVoices();closeSheets();const s=$(id);s.hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>s.classList.add('on'));s.querySelector('[data-close]')?.focus()}
 function closeSheets(){document.querySelectorAll('.sheet').forEach(x=>{x.classList.remove('on');x.hidden=true});document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))closeSheets()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()},true);
