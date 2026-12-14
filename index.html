@@ -931,6 +931,7 @@ html[dir=rtl] .defn .dtr{text-align:right}
  <section class="grp"><h4>پیشرفت</h4>
   <div class="srow"><span>ذخیرهٔ پیشرفت<small id="sync">پیشرفت شما در همین مرورگر و همین دستگاه ذخیره می‌شود.</small></span><button class="btn2 danger" id="reset">پاک کردن پیشرفت</button></div>
  </section>
+ <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 5 · swipe + iPhone audio · 12c61609b0</p>
 </div></div>
 
 <div class="sheet" id="shFind" hidden role="dialog" aria-modal="true" aria-labelledby="hFind"><div class="sbox"><div class="shead"><h3 id="hFind">جستجو <small>Ara</small></h3><button class="ib" data-close aria-label="بستن">✕</button></div>
@@ -1606,14 +1607,14 @@ function render(){
 function flip(){flipped=!flipped;$('card')?.classList.toggle('flip',flipped)}
 function updNav(){const on=!$('cardsView').hidden,has=deck.length&&pos<deck.length;if($('bPrev')){$('bPrev').disabled=!has||pos===0;$('bNext').disabled=!has}const wp=$('wpos');wp.hidden=!(on&&has);if(has)wp.textContent=`${pos+1} / ${deck.length}`}
 function go(d){if(!deck.length)return;pos=Math.max(0,Math.min(deck.length,pos+d));if(pos===deck.length&&d<0)pos=deck.length-1;flipped=false;render()}
-/* swipe the card: left = next, right = previous (mirrored in RTL); a swipe never flips the card */
+/* swipe the card: right = next, left = previous (user 2026-12-14; mirrored in RTL); a swipe never flips the card */
 (function(){const st=$('stage');if(!st)return;let x0=0,y0=0,dx=0,on=false,lock=0,swiped=0;
  const sc=()=>st.querySelector('.scene');
  st.addEventListener('touchstart',e=>{on=false;if(e.touches.length!==1)return;if(!deck.length)return;if(pos>=deck.length)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;lock=0;on=true},{passive:true});
  st.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
   if(!lock&&(Math.abs(dx)>10||Math.abs(dy)>10))lock=Math.abs(dx)>Math.abs(dy)*1.2?1:2;
   if(lock===1){e.preventDefault();const s=sc();if(s){s.style.transition='none';s.style.transform='translateX('+dx+'px) rotate('+(dx/45)+'deg)';s.style.opacity=String(1-Math.min(Math.abs(dx)/500,.4))}}},{passive:false});
- const end=()=>{if(!on)return;on=false;if(lock!==1)return;swiped=Date.now();const s=sc();const rtl=document.documentElement.dir==='rtl';let d=dx<0?1:-1;if(rtl)d=-d;
+ const end=()=>{if(!on)return;on=false;if(lock!==1)return;swiped=Date.now();const s=sc();const rtl=document.documentElement.dir==='rtl';let d=dx<0?-1:1;if(rtl)d=-d;
   const ok=Math.abs(dx)>60&&!(d<0&&pos===0);
   if(!s){if(ok)go(d);return}
   s.style.transition='transform .2s ease, opacity .2s ease';
@@ -1912,6 +1913,6 @@ href=d.doc('data/users/'+id+'/history');const hs=await href.get();if(hs.exists){
 syncToggles();build(false);setView('cards'); /* always open on Cards (user 2026-12-14) */
 }
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")</script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}</script>
 </body>
 </html>
