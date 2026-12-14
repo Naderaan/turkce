@@ -1606,6 +1606,22 @@ function render(){
 function flip(){flipped=!flipped;$('card')?.classList.toggle('flip',flipped)}
 function updNav(){const on=!$('cardsView').hidden,has=deck.length&&pos<deck.length;if($('bPrev')){$('bPrev').disabled=!has||pos===0;$('bNext').disabled=!has}const wp=$('wpos');wp.hidden=!(on&&has);if(has)wp.textContent=`${pos+1} / ${deck.length}`}
 function go(d){if(!deck.length)return;pos=Math.max(0,Math.min(deck.length,pos+d));if(pos===deck.length&&d<0)pos=deck.length-1;flipped=false;render()}
+/* swipe the card: left = next, right = previous (mirrored in RTL); a swipe never flips the card */
+(function(){const st=$('stage');if(!st)return;let x0=0,y0=0,dx=0,on=false,lock=0,swiped=0;
+ const sc=()=>st.querySelector('.scene');
+ st.addEventListener('touchstart',e=>{on=false;if(e.touches.length!==1)return;if(!deck.length)return;if(pos>=deck.length)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;lock=0;on=true},{passive:true});
+ st.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
+  if(!lock&&(Math.abs(dx)>10||Math.abs(dy)>10))lock=Math.abs(dx)>Math.abs(dy)*1.2?1:2;
+  if(lock===1){e.preventDefault();const s=sc();if(s){s.style.transition='none';s.style.transform='translateX('+dx+'px) rotate('+(dx/45)+'deg)';s.style.opacity=String(1-Math.min(Math.abs(dx)/500,.4))}}},{passive:false});
+ const end=()=>{if(!on)return;on=false;if(lock!==1)return;swiped=Date.now();const s=sc();const rtl=document.documentElement.dir==='rtl';let d=dx<0?1:-1;if(rtl)d=-d;
+  const ok=Math.abs(dx)>60&&!(d<0&&pos===0);
+  if(!s){if(ok)go(d);return}
+  s.style.transition='transform .2s ease, opacity .2s ease';
+  if(ok){s.style.transform='translateX('+(dx<0?-1:1)*window.innerWidth+'px) rotate('+(dx<0?-8:8)+'deg)';s.style.opacity='0';setTimeout(()=>go(d),180)}
+  else{s.style.transform='';s.style.opacity=''}};
+ st.addEventListener('touchend',end);st.addEventListener('touchcancel',end);
+ st.addEventListener('click',e=>{if(Date.now()-swiped<450){e.stopPropagation();e.preventDefault()}},true);
+})();
 function burst(){const b=$('bYes');if(!b)return;const r=b.getBoundingClientRect();['⭐','🎉','✨','💚','🌟','🎊'].forEach((e,i)=>{const s=document.createElement('span');s.className='burst';s.textContent=e;s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top)+'px';const a=-Math.PI*(0.15+0.7*i/5);s.style.setProperty('--x',Math.cos(a)*90+'px');s.style.setProperty('--y',Math.sin(a)*110+'px');s.style.setProperty('--r',(i*40-100)+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),950)})}
 function setMark(v){const w=deck[pos];if(!w)return;if(!studied(w))newToday().n++;logA('card',w,v,Date.now()-shownAt);if(v===1)burst();S.marks[w.id]=[v,Date.now()];saveLocal();queueRemote();
  if(v===0&&!S.browse&&(rq[w.id]||0)<3&&deck.indexOf(w,pos+1)<0){rq[w.id]=(rq[w.id]||0)+1;deck.push(w)}pos++;flipped=false;render()}
@@ -1623,12 +1639,13 @@ $('reset').addEventListener('click',()=>{const b=$('reset');if(Date.now()-resetA
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||S.view!=='cards'||document.querySelector('.sheet:not([hidden])'))return;if(e.key===' '){if(e.target.tagName==='BUTTON'&&e.target.id!=='card')return;e.preventDefault();flip()}else if(e.key==='ArrowLeft')go(1);else if(e.key==='ArrowRight')go(-1);else if(e.key==='1')setMark(0);else if(e.key==='2')setMark(1);else if(e.key==='s'||e.key==='S'){const b=document.querySelector('.card'+(flipped?' .back':' .front')+' [data-say="tr"]:not([hidden])')||document.querySelector('[data-say="tr"]:not([hidden])');if(b&&deck[pos])speak(deck[pos].tr,'tr',b,deck[pos])}});
 $('letters').innerHTML=LET.map(([l,s,x],i)=>`<div class="lt" style="--lc:${['#ff7a00','#7b4dff','#ff3d8b','#1fa84a','#0a7cff','#00a3b4','#e5372e','#9b4dd6'][i%8]}"><b lang="tr">${l}</b><span>${s}<br><small>${x}</small></span></div>`).join('');
 /* speech */
-let tts=null,VS=[];const AUD={};let curA=null,spTok=0;
+let tts=null,VS=[];const AUD={};let curA=null,spTok=0;const AUDD={};
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* iPhone/Safari: one shared <audio> element unlocked by the first tap, so later (non-tap) plays are allowed; 'playback' session so the silent switch doesn't mute speech */
 const AEL=new Audio();AEL.preload='auto';AEL.setAttribute('playsinline','');let aUnlocked=false;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
-function unlockAudio(){if(aUnlocked)return;aUnlocked=true;try{AEL.src=SILENT;const p=AEL.play();p&&p.catch(()=>{aUnlocked=false})}catch(e){aUnlocked=false}
+function unlockAudio(){if(aUnlocked)return;aUnlocked=true;try{AEL.src=SILENT;const p=AEL.play();if(p)p.catch(()=>{})}catch(e){}
  try{if('speechSynthesis' in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}if(!VS.length)listVoices()}
 ['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 function listVoices(){try{VS=speechSynthesis.getVoices()||[]}catch(e){VS=[]}fillVoices()}
@@ -1642,14 +1659,16 @@ function atHas(L){try{return !!AT&&AT.has(L)}catch(e){return false}}
 function playAnd(t,L){return new Promise((res,rej)=>{if(!atHas(L))return rej('none');const id='u'+(++atN);__ttsCb[id]=ok=>ok?res():rej('err');try{AT.speak(t,L,L==='tr'?0.85:0.95,id)}catch(e){delete __ttsCb[id];rej(e)}})}
 function tip(){}
 function loadAud(k){const d=window['AUD_'+k];return d?Promise.resolve(d):Promise.reject('none')}
-setTimeout(()=>loadAud('t').catch(()=>{}),800);
-function chain(L){let p=(S.voice||{})[L]||'auto';if(L==='tr'&&p==='tts')p='auto';if(L==='tr')return p==='file'?['file','sys']:p.startsWith('sys:')?[p,'sys','file']:['sys','file'];if(p==='file')return['file','sys','tts'];if(p==='tts')return['tts','sys','file'];if(p.startsWith('sys:'))return[p,'file','tts'];return['sys','file','tts']}
+setTimeout(()=>loadAud('t').then(d=>{AUDD.t=d}).catch(()=>{}),300);
+function chain(L){let p=(S.voice||{})[L]||'auto';if(L==='tr'&&p==='tts')p='auto';if(L==='tr')return (p==='file'||(IOS&&p==='auto'))?['file','sys']:p.startsWith('sys:')?[p,'sys','file']:['sys','file'];if(p==='file')return['file','sys','tts'];if(p==='tts')return['tts','sys','file'];if(p.startsWith('sys:'))return[p,'file','tts'];return['sys','file','tts']}
 function stopAll(){try{curA?.pause()}catch(e){}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}try{tts?.stop?.()}catch(e){}try{AT?.stop()}catch(e){}}
 function playSys(t,L,name,tok){if(AT&&!name)return playAnd(t,L);return new Promise((res,rej)=>{let v=name?VS.find(x=>x.voiceURI===name||x.name===name):bestSys(L);if(!v)return rej('none');
  try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=L==='tr'?.85:.95;let started=false;const to=setTimeout(()=>{if(!started&&!speechSynthesis.speaking){try{speechSynthesis.cancel()}catch(e){}rej('silent')}},2500);
   u.onstart=()=>{started=true};u.onend=()=>{clearTimeout(to);res()};u.onerror=e=>{clearTimeout(to);(e.error==='interrupted'||e.error==='canceled')?res():rej(e.error)};speechSynthesis.speak(u)}catch(e){rej(e)}})}
 function playTts(t,L){if(!tts)return Promise.reject('none');return tts.speak(t,{language:L,rate:L==='tr'?.85:1})}
-function playFile(w,L,tok){if(!w)return Promise.reject('none');return loadAud(L==='en'?'e':'t').then(d=>new Promise((res,rej)=>{if(tok!==spTok)return res();const a=AEL;curA=a;a.onended=res;a.onerror=rej;a.src='data:audio/mpeg;base64,'+d[w.n];a.play().catch(rej)}))}
+function playData(d,w,tok){return new Promise((res,rej)=>{if(tok!==spTok)return res();const b=d[w.n];if(!b)return rej('none');const a=AEL;curA=a;a.onended=res;a.onerror=rej;a.src='data:audio/mpeg;base64,'+b;try{a.load()}catch(e){}const pr=a.play();if(pr)pr.catch(rej)})}
+function playFile(w,L,tok){if(!w)return Promise.reject('none');const k=L==='en'?'e':'t';if(AUDD[k])return playData(AUDD[k],w,tok);/* called synchronously inside the tap when the audio is already loaded: iPhone allows it */
+ return loadAud(k).then(d=>{AUDD[k]=d;return playData(d,w,tok)})}
 async function speak(text,L,btn,w){if(L==='en')return;w=w||ALL.find(x=>(L==='en'?x.en:x.tr)===text);const t=text.replace(/…/g,'').replace(/\s*\(.*?\)/g,'').replace(/;/g,',').trim();
  stopAll();const tok=++spTok;document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));btn?.classList.add('on');
  for(const m of chain(L)){if(tok!==spTok)return;try{if(m==='file')await playFile(w,L,tok);else if(m==='tts')await playTts(t,L);else await playSys(t,L,m.startsWith('sys:')?m.slice(4):null,tok);break}catch(e){}}
