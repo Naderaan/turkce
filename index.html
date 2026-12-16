@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0a0d">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?v=77cbea54f6">
-<link rel="icon" href="icon-192.png?v=77cbea54f6">
+<link rel="apple-touch-icon" href="icon-180.png?v=358323470a">
+<link rel="icon" href="icon-192.png?v=358323470a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ترکی">
@@ -864,6 +864,45 @@ button.hs{cursor:pointer;border:1px solid transparent}button.hs:hover{border-col
 .dstat{gap:0!important;margin-top:12px!important;align-items:center}.ds{flex:0 1 auto!important;background:none!important;padding:2px 18px!important;border-radius:0!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important}.ds+.ds{border-inline-start:1px solid var(--line)}.ds b{font-size:24px!important}.ds span{font-size:14px!important}
 .done.dn2 h2{font-size:26px!important;line-height:1.15!important}:root[data-skin=editorial] .done.dn2 h2{font-size:32px!important}.done .row.dgrid button{font-size:15px!important;white-space:nowrap;min-height:46px}
 @media(max-width:560px){:root .face.back{padding:34px 14px 10px!important}:root .face.back .tr2{font-size:18px!important}:root .face.back .enB{font-size:22px!important;margin-top:2px!important}:root .face.back .faS{font-size:13px!important;line-height:1.4!important}:root .defn{margin-top:8px!important;padding:6px 10px!important}:root .defn .dtr{font-size:13px!important}:root .defn .den{font-size:11.5px!important}:root .face.back .note{font-size:11.5px!important;margin-top:4px!important;line-height:1.3!important}}
+/* ===== phone fit: game pages, no scrolling (2026-12-16, user) ===== */
+@media(max-width:560px){
+body:has(#playView:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(#playView:not([hidden])) header.top{padding-top:8px;padding-bottom:8px}
+body:has(#playView:not([hidden])) .topbar{row-gap:8px}
+body:has(#playView:not([hidden])) main{flex:1;display:flex;flex-direction:column;padding-top:10px;padding-bottom:8px}
+body:has(#playView:not([hidden])) main>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+body:has(#playView:not([hidden])) .subbar{flex-direction:row;align-items:center;gap:8px;margin-bottom:10px}
+body:has(#playView:not([hidden])) .subbar .topicbtn{flex:1;min-width:0}
+body:has(#playView:not([hidden])) .subbar .bar{flex:none;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0}
+body:has(#playView:not([hidden])) .subbar .track{display:none}
+#playView:not([hidden]){flex:1;display:flex;flex-direction:column}
+#playView>.ghead:first-child{margin:0 0 10px!important;flex-direction:row;align-items:center;justify-content:space-between}
+#playView .gbox{padding:20px 14px 12px!important}
+#playView .gbox.gfx{min-height:0!important}
+.gbox.gfx>.gpos{margin-bottom:6px}
+.gbox.gfx>.qw{margin:4px 0 6px}
+.gbox.gfx>.opts{margin-top:0;padding-top:12px!important}
+.gbox.gfx .big{width:80px;height:80px;margin:4px auto}.gbox.gfx .big svg{width:36px;height:36px}
+#playView .opts{gap:8px}
+#playView .op{min-height:52px;padding:5px;font-size:16px}
+#playView .fb{margin-top:6px;min-height:0}#playView #nx{margin-top:6px}#playView #nx button,#playView #tf .act button{min-height:38px;height:38px;padding-top:0;padding-bottom:0}#playView .op{line-height:1.2}#playView #tf:has(#ti:disabled) .keysrow,#playView #tf:has(#ti:disabled) .act{display:none}
+#playView .gqrow{margin-top:8px!important}
+#playView .gbox [style*="font-size:64px"]{font-size:44px!important;line-height:1!important}
+#playView .gbox .qw[style]{font-size:clamp(24px,6vw,32px)!important;margin:2px 0}
+#playView .inp{margin-top:10px;padding:8px 12px;font-size:20px}
+#playView .keysrow{margin-top:8px}#playView .keysrow button{min-width:40px;min-height:40px}
+#playView #tf .act{margin-top:10px}
+#playView .mgrid{margin-top:8px}
+#playView .mt{min-height:44px;padding:4px;font-size:16px}
+#playView .rl3{padding:10px 14px;gap:8px 12px}
+#playView .lg:empty{display:none}
+#playView .sech{margin:8px 0 6px}
+#playView .gms{gap:8px}
+#playView .gm{min-height:0!important;padding:8px 14px!important;gap:12px}
+#playView .gmi{width:46px!important;height:46px!important}#playView .gmi .ico{width:22px!important;height:22px!important}
+#playView .gmt b{font-size:17px!important}
+#playView .gmr{width:46px!important;height:46px!important}#playView .gmr .rg{width:46px;height:46px}#playView .gmr em{font-size:11px!important}
+}
 
 /* ===== Turkish-Persian RTL layer (build/fa/rtl.css) ===== */
 html[dir=rtl] body{font-family:var(--lat)}
@@ -896,7 +935,7 @@ html[dir=rtl] .defn .dtr{text-align:right}
 </style>
 </head>
 <body>
-<div id="nojs" role="status" aria-live="polite"><style>#nojs{position:fixed;inset:0;z-index:9999;background:#f6f8fd;color:#0f1d4a;font-family:VazirFD,'Vazirmatn','Manrope',system-ui,sans-serif;overflow:hidden;transition:opacity .45s ease}#nojs.out{opacity:0;pointer-events:none}#nojs .spr{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%)}#nojs .spw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px}#nojs .spm{width:96px;height:96px;border-radius:26px;background:linear-gradient(150deg,#2a52c9,#1d3fa6 55%,#142c78);display:grid;place-items:center;box-shadow:0 18px 40px -14px rgba(29,63,166,.55)}#nojs .spm span{width:46px;height:58px;background:#fff;transform:rotate(5deg);border-radius:9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 12px -4px rgba(0,0,0,.4)}#nojs .spm span:before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:#f4b740}#nojs .spm b{font:800 24px/1 'Inter Tight','Manrope',sans-serif;color:#0f1d4a;letter-spacing:-.04em}#nojs .spm i{font:700 9px Vazirmatn,sans-serif;color:#1d3fa6;font-style:normal;margin-top:2px}#nojs .spl{font:800 46px/1 'Inter Tight','Manrope',sans-serif;letter-spacing:-.04em;margin-top:26px;direction:ltr}#nojs .spf{font-size:19px;font-weight:700;margin-top:12px;color:#1d3fa6}#nojs .sps{font-size:14px;color:#5b6a92;margin-top:6px}#nojs .spb{width:150px;height:4px;border-radius:4px;background:rgba(29,63,166,.15);margin-top:40px;overflow:hidden;position:relative}#nojs .spb:after{content:'';position:absolute;top:0;bottom:0;width:40%;border-radius:4px;background:#1d3fa6;animation:spbar 1.2s ease-in-out infinite}@keyframes spbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}#nojs .spt{font-size:13px;color:#5b6a92;margin-top:12px}#nojs .spft{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:13px;color:#8792b3}#nojs .spv{font-size:12px;opacity:.85;margin-bottom:6px;direction:ltr;unicode-bidi:isolate}#nojs .spft b{color:#0f1d4a}@media (prefers-reduced-motion:reduce){#nojs .spb:after{animation-duration:3s}}</style><div class="spr" aria-hidden="true"><svg viewBox="-130 -130 260 260" width="520" height="520"><g fill="none" stroke="#1d3fa6" stroke-opacity=".16" stroke-width="1.2"><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(0)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(30)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(60)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(90)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(120)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(150)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(180)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(210)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(240)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(270)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(300)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(330)"/><circle r="22"/><circle r="118"/><circle r="8"/></g></svg></div><div class="spw"><div class="spm" aria-hidden="true"><span><b>Tr</b><i>ترکی</i></span></div><div class="spl">Türkçe</div><div class="spf">فلش‌کارت ترکی به فارسی</div><div class="sps">هر روز ۱۰ لغت تازه</div><div class="spb"></div><div class="spt">در حال بارگذاری…</div></div><div class="spft"><div class="spv" id="spVer" style="direction:rtl">نسخه 15 · <bdi dir="ltr">77cbea54f6</bdi></div>طراح: <b>نادر نوری</b></div></div>
+<div id="nojs" role="status" aria-live="polite"><style>#nojs{position:fixed;inset:0;z-index:9999;background:#f6f8fd;color:#0f1d4a;font-family:VazirFD,'Vazirmatn','Manrope',system-ui,sans-serif;overflow:hidden;transition:opacity .45s ease}#nojs.out{opacity:0;pointer-events:none}#nojs .spr{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%)}#nojs .spw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px}#nojs .spm{width:96px;height:96px;border-radius:26px;background:linear-gradient(150deg,#2a52c9,#1d3fa6 55%,#142c78);display:grid;place-items:center;box-shadow:0 18px 40px -14px rgba(29,63,166,.55)}#nojs .spm span{width:46px;height:58px;background:#fff;transform:rotate(5deg);border-radius:9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 12px -4px rgba(0,0,0,.4)}#nojs .spm span:before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:#f4b740}#nojs .spm b{font:800 24px/1 'Inter Tight','Manrope',sans-serif;color:#0f1d4a;letter-spacing:-.04em}#nojs .spm i{font:700 9px Vazirmatn,sans-serif;color:#1d3fa6;font-style:normal;margin-top:2px}#nojs .spl{font:800 46px/1 'Inter Tight','Manrope',sans-serif;letter-spacing:-.04em;margin-top:26px;direction:ltr}#nojs .spf{font-size:19px;font-weight:700;margin-top:12px;color:#1d3fa6}#nojs .sps{font-size:14px;color:#5b6a92;margin-top:6px}#nojs .spb{width:150px;height:4px;border-radius:4px;background:rgba(29,63,166,.15);margin-top:40px;overflow:hidden;position:relative}#nojs .spb:after{content:'';position:absolute;top:0;bottom:0;width:40%;border-radius:4px;background:#1d3fa6;animation:spbar 1.2s ease-in-out infinite}@keyframes spbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}#nojs .spt{font-size:13px;color:#5b6a92;margin-top:12px}#nojs .spft{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:13px;color:#8792b3}#nojs .spv{font-size:12px;opacity:.85;margin-bottom:6px;direction:ltr;unicode-bidi:isolate}#nojs .spft b{color:#0f1d4a}@media (prefers-reduced-motion:reduce){#nojs .spb:after{animation-duration:3s}}</style><div class="spr" aria-hidden="true"><svg viewBox="-130 -130 260 260" width="520" height="520"><g fill="none" stroke="#1d3fa6" stroke-opacity=".16" stroke-width="1.2"><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(0)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(30)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(60)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(90)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(120)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(150)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(180)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(210)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(240)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(270)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(300)"/><ellipse cx="0" cy="-58" rx="18" ry="52" transform="rotate(330)"/><circle r="22"/><circle r="118"/><circle r="8"/></g></svg></div><div class="spw"><div class="spm" aria-hidden="true"><span><b>Tr</b><i>ترکی</i></span></div><div class="spl">Türkçe</div><div class="spf">فلش‌کارت ترکی به فارسی</div><div class="sps">هر روز ۱۰ لغت تازه</div><div class="spb"></div><div class="spt">در حال بارگذاری…</div></div><div class="spft"><div class="spv" id="spVer" style="direction:rtl">نسخه 17 · <bdi dir="ltr">358323470a</bdi></div>طراح: <b>نادر نوری</b></div></div>
 <header class="top">
  <div class="wrap topbar">
   <h1 class="logo">Türkçe</h1>
@@ -939,7 +978,7 @@ html[dir=rtl] .defn .dtr{text-align:right}
  <section class="grp"><h4>پیشرفت</h4>
   <div class="srow"><span>ذخیرهٔ پیشرفت<small id="sync">پیشرفت شما در همین مرورگر و همین دستگاه ذخیره می‌شود.</small></span><button class="btn2 danger" id="reset">پاک کردن پیشرفت</button></div>
  </section>
- <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 15 · icon refresh · 77cbea54f6</p>
+ <p class="lg" id="appVer" style="text-align:center;opacity:.6;margin:10px 0 0;font-size:12px">Version 17 · typing game moves on by itself · 358323470a</p>
 </div></div>
 
 <div class="sheet" id="shFind" hidden role="dialog" aria-modal="true" aria-labelledby="hFind"><div class="sbox"><div class="shead"><h3 id="hFind">جستجو <small>Ara</small></h3><button class="ib" data-close aria-label="بستن">✕</button></div>
@@ -2271,7 +2310,7 @@ function renderPlay(){const v=$('playView');
    const qms=Date.now()-G.qt;if(norm(val)===norm(w.tr)){right();logA('type',w,1,qms);fb.className='fb good';fb.textContent='درست است! '+w.tr;burstAt(ti);speak(w.tr,'tr',null,w)}
    else if(flat(val)===flat(w.tr)){right();logA('type',w,2,qms);fb.className='fb good';fb.textContent='تقریباً درست! به حروف دقت کنید: '+w.tr;speak(w.tr,'tr',null,w)}
    else{wrong(w);logA('type',w,0,qms);fb.className='fb badt';fb.textContent='جواب درست: '+w.tr;speak(w.tr,'tr',null,w)}
-   $('nx').hidden=false;$('gNext').focus();updHead()})}
+   const dl=fb.classList.contains('badt')?3500:/^Almost/.test(fb.textContent)?2600:1800;setTimeout(()=>{if(G&&G.ans&&G.qs[G.i]===w)next()},dl);updHead()})}
 }
 /* Say it: record + compare + self-rating; auto-check with SpeechRecognition where available */
 const MIC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
